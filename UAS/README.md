@@ -1,26 +1,33 @@
 # Taksir Harga Motor Bekas
 
 ## Masalah yang diselesaikan
-Penjual dan pembeli motor bekas sering bingung menentukan harga wajar. Aplikasi ini memberi perkiraan harga dari harga baru, tahun, jarak tempuh, jumlah pemilik, dan tipe penjual.
+saayt jual atau beli motor bekas, pembeli itu bingung harga pasnya berapa. Jadi saya mencoba membuat aplikasi sederhana untuk memperkirakan harganya, yang diisi itu harga motor baru, tahun motor, sudah jalan berapa km, pemilik ke berapa, dan yang jual perorangan atau dealer.
 
 ## Dataset
-Sumber: "Motorcycle Dataset" oleh Nehal Birla, Kaggle (https://www.kaggle.com/datasets/nehalbirla/motorcycle-dataset), file BIKE DETAILS.csv.
-Lisensi: Database: Open Database (ODbL), Contents: Database Contents (DbCL).
-Jumlah data: 1.061 baris; 626 baris dipakai (yang punya harga motor baru). Harga dalam rupee India.
+Sumber: "Motorcycle Dataset" oleh Nehal Birla, dari Kaggle (https://www.kaggle.com/datasets/nehalbirla/motorcycle-dataset), file BIKE DETAILS.csv.
+Lisensi: Database: Open Database (ODbL), Contents: Database Contents (DbCL)
+Jumlah data: 1.061 baris, yang saya pakai 626 baris, karena sisanya kolom harga motor barunya kosong, dan harganya masih rupee India.
 
 ## Metode
-Regresi linear 5 fitur: log harga baru, umur (2020 - tahun), km, pemilik ke-, dealer/individu. Target: log harga jual.
+Saya pakai regresi linear, soalnya masih belajar dan metode ini paling gampang saya pahami. Fiturnya ada 5: harga motor baru, umur motor (2020 dikurangi tahun motor), km, pemilik ke berapa, dan dealer atau bukan. Harganya saya ubah ke log dulu karena selisih harga antar motor jauh-jauh.
 
 ## Hasil & evaluasi
-Train/test split 80:20 (500 latih, 126 uji), random_state=42.
-R² data uji = 0,96. MAE = sekitar ₹ 10.988.
+Data saya bagi 80% buat latihan (500 data) dan 20% buat tes (126 data), random_state=42.
+- R² = 0,96
+- MAE = sekitar ₹ 10.988 (rata-rata tebakannya meleset segini)
 
 ## Cara menjalankan
+```
 pip install -r requirements.txt
-python train.py   (opsional, model.pkl sudah disediakan)
 streamlit run app.py
+```
+Kalau mau melatih ulang modelnya, yang harus jalankan `python train.py`.
+
+Link aplikasi: https://sistem-cerdas---muhammad-syaeful-fajar-spd-mkom-lpvyhsak4vzgxi.streamlit.app/
 
 ## Refleksi singkat
-Berhasil: model sederhana dan mudah dijelaskan, dengan R² tinggi, terutama karena harga baru sangat menentukan harga bekas.
-Keterbatasan: data pasar India sehingga tidak berlaku untuk harga di Indonesia; 435 baris dibuang karena harga baru kosong; merek dan kondisi fisik motor tidak diperhitungkan.
-Rencana perbaikan: memakai data motor bekas Indonesia, menambah fitur merek dan cc, membandingkan dengan metode lain.
+Yang berhasil: aplikasinya sudah bisa jalan dan bisa menghitung perkiraan harga, saya juga jadi lebih paham alurnya, mulaii dari membaca data, latih model, sampai jadi aplikasi.
+
+Kekurangannya: datanya itu dari India, jadi belum cocok untuk harga motor di Indonesia, merek motor dan kondisi motornya juga belum dihitung.
+
+Ke depannya: pengen mencoba pakai data motor Indonesia, terus nambahin juga merek sama cc motornya.
